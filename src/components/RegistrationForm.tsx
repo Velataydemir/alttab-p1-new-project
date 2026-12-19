@@ -4,9 +4,11 @@
 import { useActionState } from "react";
 import { registerAttendeeAction } from "@/app/actions";
 import { FormErrors } from "./FormErrors";
+import { CheckIcon, MailIcon, UserIcon } from "./icons";
+import { SubmitButton } from "./SubmitButton";
 
 export function RegistrationForm({ eventId }: { eventId: number }) {
-  const [state, formAction, isPending] = useActionState(
+  const [state, formAction] = useActionState(
     registerAttendeeAction.bind(null, eventId),
     { errors: [], values: {} },
   );
@@ -15,15 +17,19 @@ export function RegistrationForm({ eventId }: { eventId: number }) {
     <form action={formAction} className="form" noValidate>
       <label>
         Ad soyad
-        <input name="fullName" defaultValue={state.values.fullName} />
+        <span className="input-with-icon">
+          <UserIcon />
+          <input name="fullName" defaultValue={state.values.fullName} />
+        </span>
       </label>
       <label>
         E-posta
-        <input name="email" type="email" defaultValue={state.values.email} />
+        <span className="input-with-icon">
+          <MailIcon />
+          <input name="email" type="email" defaultValue={state.values.email} />
+        </span>
       </label>
-      <button className="button" disabled={isPending}>
-        Kaydet
-      </button>
+      <SubmitButton icon={<CheckIcon />}>Kaydet</SubmitButton>
       <FormErrors errors={state.errors} />
     </form>
   );

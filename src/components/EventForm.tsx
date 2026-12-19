@@ -4,9 +4,17 @@
 import { useActionState } from "react";
 import { createEventAction } from "@/app/actions";
 import { FormErrors } from "./FormErrors";
+import {
+  CalendarIcon,
+  MapPinIcon,
+  PlusIcon,
+  TypeIcon,
+  UsersIcon,
+} from "./icons";
+import { SubmitButton } from "./SubmitButton";
 
 export function EventForm() {
-  const [state, formAction, isPending] = useActionState(createEventAction, {
+  const [state, formAction] = useActionState(createEventAction, {
     errors: [],
     values: {},
   });
@@ -15,27 +23,37 @@ export function EventForm() {
     <form action={formAction} className="form" noValidate>
       <label>
         Başlık
-        <input name="title" defaultValue={state.values.title} />
+        <span className="input-with-icon">
+          <TypeIcon />
+          <input name="title" defaultValue={state.values.title} />
+        </span>
       </label>
       <label>
         Tarih
-        <input name="date" type="date" defaultValue={state.values.date} />
+        <span className="input-with-icon">
+          <CalendarIcon />
+          <input name="date" type="date" defaultValue={state.values.date} />
+        </span>
       </label>
       <label>
         Yer
-        <input name="location" defaultValue={state.values.location} />
+        <span className="input-with-icon">
+          <MapPinIcon />
+          <input name="location" defaultValue={state.values.location} />
+        </span>
       </label>
       <label>
         Kontenjan
-        <input
-          name="capacity"
-          type="number"
-          defaultValue={state.values.capacity}
-        />
+        <span className="input-with-icon">
+          <UsersIcon />
+          <input
+            name="capacity"
+            type="number"
+            defaultValue={state.values.capacity}
+          />
+        </span>
       </label>
-      <button className="button" disabled={isPending}>
-        Etkinliği oluştur
-      </button>
+      <SubmitButton icon={<PlusIcon />}>Etkinliği oluştur</SubmitButton>
       <FormErrors errors={state.errors} />
     </form>
   );
