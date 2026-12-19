@@ -62,7 +62,7 @@ export default async function EventDetailPage({ params }: Props) {
           ) : (
             <p className="notice" role="status">
               <TriangleAlertIcon />
-              Kontenjan doldu
+              Bu etkinliğin kontenjanı doldu, yeni kayıt alınamıyor.
             </p>
           )}
         </section>
