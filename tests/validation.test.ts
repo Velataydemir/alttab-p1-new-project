@@ -5,8 +5,11 @@ import { validAttendee, validEvent } from "./helpers";
 
 const CAPACITY_ERROR = "Kontenjan 1 veya daha büyük bir tam sayı olmalı.";
 
-function eventErrors(fields: Record<string, unknown>): string[] {
-  const result = validateEvent({ ...validEvent, ...fields });
+function eventErrors(
+  fields: Record<string, unknown>,
+  today?: string,
+): string[] {
+  const result = validateEvent({ ...validEvent, ...fields }, today);
   return result.ok ? [] : result.errors;
 }
 
@@ -42,6 +45,19 @@ describe("etkinlik doğrulama", () => {
     "geçersiz tarih reddedilir: %j",
     (date) => {
       expect(eventErrors({ date })).toEqual(["Geçerli bir tarih girin."]);
+    },
+  );
+
+  test("geçmiş tarih reddedilir", () => {
+    expect(eventErrors({ date: "2030-01-01" }, "2030-05-20")).toEqual([
+      "Etkinlik tarihi bugünden önce olamaz.",
+    ]);
+  });
+
+  test.each(["2030-05-20", "2030-05-21"])(
+    "bugün ve sonraki tarihler kabul edilir: %j",
+    (date) => {
+      expect(eventErrors({ date }, "2030-05-20")).toEqual([]);
     },
   );
 
